@@ -1,0 +1,5 @@
+-r requirements.txt
+pytest==9.1.1
+httpx==0.29.0
+# optional: experiments/run_experiments.py logs to MLflow when it is installed
+mlflow==3.19.0
