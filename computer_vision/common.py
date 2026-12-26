@@ -14,10 +14,10 @@ STRIDE = 384
 
 # BGR colours used on overlays; the frontend uses the same hues.
 COLORS = {
-    "particle": (237, 140, 51),
-    "scratch": (36, 102, 231),
-    "crack": (136, 168, 0),
-    "pattern_irregularity": (5, 142, 210),
-    "missing_structure": (139, 77, 226),
-    UNKNOWN: (239, 135, 152),
+    "particle": (180, 163, 79),
+    "scratch": (58, 154, 224),
+    "crack": (61, 87, 212),
+    "pattern_irregularity": (74, 187, 168),
+    "missing_structure": (180, 119, 154),
+    UNKNOWN: (156, 125, 224),
 }

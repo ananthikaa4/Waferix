@@ -3,8 +3,8 @@ import Plotly from 'plotly.js-basic-dist-min'
 
 export const TYPES = ['particle', 'scratch', 'crack', 'pattern_irregularity', 'missing_structure', 'unknown_anomaly']
 const HUES = {
-  dark: ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#9887ef'],
-  light: ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#6a4ce2'],
+  dark: ['#4fa3b4', '#e09a3a', '#d4573d', '#a8bb4a', '#9a77b4', '#e07d9c'],
+  light: ['#2f7686', '#b9731b', '#9c3624', '#6c7a26', '#67467c', '#b4506f'],
 }
 // Overlays sit on grayscale images, so they always use the dark-surface steps.
 export const overlayColor = (t) => HUES.dark[TYPES.indexOf(t)] || '#fff'

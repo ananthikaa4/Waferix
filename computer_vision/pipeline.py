@@ -107,7 +107,7 @@ def mask_layer(result):
 def heat_layer(result):
     """Transparent BGRA anomaly heatmap; opacity grows with the score."""
     norm = np.clip(result["heat"] / (result["anomaly_threshold"] * 1.5), 0, 1)
-    colour = cv2.applyColorMap((norm * 255).astype(np.uint8), cv2.COLORMAP_JET)
+    colour = cv2.applyColorMap((norm * 255).astype(np.uint8), cv2.COLORMAP_INFERNO)
     alpha = (np.clip((norm - 0.3) / 0.5, 0, 1) * 180).astype(np.uint8)
     return np.dstack([colour, alpha])
 
