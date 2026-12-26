@@ -1,0 +1,13 @@
+{
+  "weights": {"area": 0.35, "category": 0.35, "geometry": 0.15, "location": 0.15},
+  "category": {
+    "particle": 0.55,
+    "scratch": 0.75,
+    "crack": 1.0,
+    "pattern_irregularity": 0.8,
+    "missing_structure": 0.9,
+    "unknown_anomaly": 0.7
+  },
+  "area_saturation_fraction": 0.02,
+  "bands": {"high": 65, "medium": 45}
+}

@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+frontend/dist/
+datasets/processed/
+datasets/raw/
+experiments/runs/
+experiments/mlflow.db
+mlruns/
+var/
+.env
+.venv/
+.pytest_cache/

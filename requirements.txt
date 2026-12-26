@@ -1,0 +1,21 @@
+torch==2.16.0
+torchvision==0.29.2
+ultralytics==8.4.253
+numpy==2.5.3
+opencv-python==5.0.0.93
+scikit-learn==1.9.1
+fastapi==0.168.4
+uvicorn[standard]==0.54.0
+python-multipart==0.0.32
+pydantic==2.13.5
+sqlalchemy==2.1.10
+psycopg2-binary==2.9.13
+celery==5.7.0
+redis==8.2.1
+minio==7.2.20
+onnx==1.24.0
+onnxruntime==1.29.0
+# development
+pytest==9.1.1
+httpx==0.29.0
+mlflow

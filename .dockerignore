@@ -1,0 +1,10 @@
+**/node_modules
+**/__pycache__
+frontend/dist
+datasets/processed
+datasets/raw
+experiments/runs
+var
+.env
+.venv
+.git
