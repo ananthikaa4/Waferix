@@ -8,12 +8,8 @@ from ..preprocessing.tiling import tile_image
 class Detector:
     def __init__(self, weights, imgsz=384, conf=0.25, iou=0.5):
         self.imgsz, self.conf, self.iou = imgsz, conf, iou
-        if str(weights).endswith(".onnx"):
-            from ultralytics import YOLO
-            self.model = YOLO(str(weights), task="detect")
-        else:
-            from ultralytics import YOLO
-            self.model = YOLO(str(weights))
+        from ultralytics import YOLO
+        self.model = YOLO(str(weights), task="detect")
 
     def __call__(self, img):
         h, w = img.shape

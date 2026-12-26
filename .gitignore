@@ -1,12 +1,54 @@
-node_modules/
+# Python
 __pycache__/
-frontend/dist/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node (frontend/dist is committed so the app runs without Node)
+node_modules/
+
+# Runtime data: SQLite database and uploaded images/artifacts
+var/
+
+# Regenerable data and experiment tracking
 datasets/processed/
 datasets/raw/
 experiments/runs/
 experiments/mlflow.db
 mlruns/
-var/
+runs/
+/overlay.png
+
+# Secrets
 .env
-.venv/
-.pytest_cache/
+.env.*
+!.env.example
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# AI coding assistant configuration and session files
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.aider*
+.codex/
+AGENTS.md
+.copilot/
+.continue/

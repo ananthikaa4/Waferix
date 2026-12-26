@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Card, Chip, Empty, ErrorNote, Risk, TYPES, api, nice, pct, useApi, when } from '../lib.jsx'
+import PipelineReel from '../components/PipelineReel.jsx'
+import Wafer3D from '../components/LazyWafer.jsx'
 import Viewer from './Viewer.jsx'
 
 export default function Inspection({ id }) {
@@ -23,7 +25,22 @@ export default function Inspection({ id }) {
   if (!current) return <Empty>Loading…</Empty>
   if (current.status === 'failed') return <ErrorNote>Inspection failed: {current.error}</ErrorNote>
   if (current.status !== 'completed') {
-    return <Empty><div className="spinner" /><h2>{nice(current.status)}…</h2><p>Running detection, segmentation and anomaly analysis.</p></Empty>
+    return (
+      <Card className="processing">
+        <Wafer3D scanning height={320} />
+        <div>
+          <h2>{nice(current.status)}…</h2>
+          <p className="muted">{current.filename} · {current.width}×{current.height}</p>
+          <ol>
+            <li>Split into overlapping 512 px tiles</li>
+            <li>Detect known defect classes with YOLOv8n</li>
+            <li>Segment each detection with the U-Net</li>
+            <li>Score every patch against PatchCore's normal memory bank</li>
+            <li>Measure geometry and estimate severity</li>
+          </ol>
+        </div>
+      </Card>
+    )
   }
 
   const all = current.defects
@@ -82,6 +99,7 @@ export default function Inspection({ id }) {
           {d && <Detail d={d} />}
         </div>
       </div>
+      {all.length > 0 && <Card title="Pipeline replay"><PipelineReel inspection={current} /></Card>}
       <Assistant id={id} />
     </>
   )

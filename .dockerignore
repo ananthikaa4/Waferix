@@ -8,3 +8,8 @@ var
 .env
 .venv
 .git
+.pytest_cache
+.claude
+.cursor
+CLAUDE.md
+AGENTS.md

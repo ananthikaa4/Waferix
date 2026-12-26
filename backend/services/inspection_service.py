@@ -14,7 +14,7 @@ from ..database.db import Session
 from ..database.models import Defect, Inspection, Wafer
 from .storage import storage
 
-log = logging.getLogger("wafervision")
+log = logging.getLogger("waferix")
 _engine, _lock = None, threading.Lock()
 RANK = {"none": 0, "low": 1, "medium": 2, "high": 3}
 

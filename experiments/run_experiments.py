@@ -258,7 +258,7 @@ def log_mlflow(bench):
     except ImportError:
         print("mlflow not installed; skipping experiment tracking")
         return
-    mlflow.set_experiment("wafervision")
+    mlflow.set_experiment("waferix")
     runs = {"detector": bench["detection"]["test"], "segmenter": bench["segmentation"]["selected"],
             "classifier": bench["classification"], "patchcore": bench["anomaly"]["patchcore"],
             "padim": bench["anomaly"]["padim"]}
