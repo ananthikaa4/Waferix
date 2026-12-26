@@ -1,6 +1,6 @@
 """Answers questions about one inspection, grounded in its results and local notes.
 
-Works offline. If WV_LLM_BASE_URL and WV_LLM_MODEL point at an OpenAI-compatible
+Works offline. If WX_LLM_BASE_URL and WX_LLM_MODEL point at an OpenAI-compatible
 server, the same retrieved context is sent there and the model writes the answer.
 It never makes accept or reject decisions.
 """

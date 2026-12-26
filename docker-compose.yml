@@ -1,13 +1,13 @@
 x-app: &app
   build: .
-  image: wafervision:latest
+  image: waferix:latest
   environment:
-    DATABASE_URL: postgresql+psycopg2://wafer:${POSTGRES_PASSWORD:?set it in .env}@postgres:5432/wafervision
-    WV_STORAGE: minio
+    DATABASE_URL: postgresql+psycopg2://wafer:${POSTGRES_PASSWORD:?set it in .env}@postgres:5432/waferix
+    WX_STORAGE: minio
     MINIO_ENDPOINT: minio:9000
     MINIO_ACCESS_KEY: ${MINIO_USER:?set it in .env}
     MINIO_SECRET_KEY: ${MINIO_PASSWORD:?set it in .env}
-    WV_QUEUE: celery
+    WX_QUEUE: celery
     REDIS_URL: redis://redis:6379/0
   depends_on:
     postgres: { condition: service_healthy }
@@ -28,10 +28,10 @@ services:
     environment:
       POSTGRES_USER: wafer
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
-      POSTGRES_DB: wafervision
+      POSTGRES_DB: waferix
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U wafer -d wafervision"]
+      test: ["CMD-SHELL", "pg_isready -U wafer -d waferix"]
       interval: 5s
       retries: 20
   redis:

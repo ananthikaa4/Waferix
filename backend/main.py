@@ -30,7 +30,7 @@ async def lifespan(_):
     yield
 
 
-app = FastAPI(title="WaferVision AI", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="Waferix", version="1.0.0", lifespan=lifespan)
 for r in (inspections, analytics, models, assistant):
     app.include_router(r.router)
 

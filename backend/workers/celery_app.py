@@ -12,7 +12,7 @@ sys.path.append(str(ROOT))
 from .. import config
 from ..database.db import init_db
 
-app = Celery("wafervision", broker=config.REDIS_URL, include=["backend.workers.tasks"])
+app = Celery("waferix", broker=config.REDIS_URL, include=["backend.workers.tasks"])
 app.conf.update(task_acks_late=True, worker_prefetch_multiplier=1, task_ignore_result=True,
                 broker_connection_retry_on_startup=True)
 init_db()
