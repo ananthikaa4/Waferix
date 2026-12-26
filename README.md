@@ -1,4 +1,4 @@
-# WaferVision
+# Waferix
 
 Defect inspection for semiconductor wafer surface images. A single upload goes
 through tiled YOLOv8 detection, U-Net segmentation, a CNN second-opinion
@@ -14,7 +14,13 @@ and can be queried through a retrieval-grounded assistant.
 > system never makes accept or reject decisions.
 
 <p align="center">
-  <img src="docs/screenshots/inspect.jpg" alt="Inspection view with detected defects" width="900">
+  <img src="docs/screenshots/overview.jpg" alt="Waferix overview with the 3D wafer scan" width="900">
+</p>
+
+<p align="center">
+  <img src="docs/pipeline.gif" alt="One image taken through tiling, detection, segmentation, anomaly scoring and measurement" width="560"><br>
+  <sub>The 1536 px sample through each stage. Every frame is drawn from the engine's real outputs
+  (<code>python -m docs.make_pipeline_gif</code>).</sub>
 </p>
 
 ## Problem
@@ -81,7 +87,7 @@ flowchart TD
 ```
 
 The default mode needs no external services: SQLite, files under `var/`, and a
-single in-process worker thread. Setting `WV_QUEUE=celery`, `WV_STORAGE=minio` and
+single in-process worker thread. Setting `WX_QUEUE=celery`, `WX_STORAGE=minio` and
 `DATABASE_URL` switches to the Docker deployment without code changes.
 
 ## Algorithms
@@ -192,16 +198,36 @@ not its absolute accuracy.
 
 | Page | Contents |
 |---|---|
-| Overview | Totals, anomaly rate, high-risk count, category and daily charts |
-| Inspect | Upload or pick a sample; zoomable viewer with box, mask and heatmap layers; per-defect measurements, Grad-CAM, reports and assistant |
+| Overview | 3D wafer scan, totals, anomaly rate, high-risk count, category and daily charts, pipeline replay of a recent inspection |
+| Inspect | Upload or pick a sample; 3D scan view while it runs; zoomable viewer with box, mask and heatmap layers; per-defect measurements, Grad-CAM, pipeline replay, reports and assistant |
 | History | Search by wafer or filename, filter by risk, delete |
 | Analytics | Category and severity distributions, defect position map, recurring defect types per wafer |
 | Anomalies | Heatmaps of anomalous images and unknown regions |
 | Models | Versions, training curves and the benchmark tables above |
 
 <p align="center">
-  <img src="docs/screenshots/overview.jpg" alt="Overview page" width="440">
+  <img src="docs/screenshots/inspect.jpg" alt="Inspection view" width="440">
   <img src="docs/screenshots/models.jpg" alt="Models page" width="440">
+</p>
+
+**Visual elements.** The interface uses a beige and olive palette in a light theme, with an
+olive-dark theme behind the toggle. Defect categories keep distinct earthy hues, which the
+backend also uses when it draws overlays and reports.
+
+- **3D wafer** ([`Wafer3D.jsx`](frontend/src/components/Wafer3D.jsx), Three.js). A wafer
+  with a die grid, edge exclusion, notch and a thin-film sheen, scanned by an inspection head.
+  It is decoration that shows the inspection idea; it does not display data. Three.js loads
+  in a separate chunk after the page renders. The scene pauses when off-screen, stays still
+  when the OS asks for reduced motion, and frees its WebGL context on unmount.
+- **Pipeline replay** ([`PipelineReel.jsx`](frontend/src/components/PipelineReel.jsx)). A
+  canvas animation that rebuilds a stored inspection stage by stage from its real image,
+  mask layer, heatmap layer and boxes. The tile grid uses the same origins as
+  `tiling.py`. **Save as video** records one pass to a `.webm` file with
+  `MediaRecorder`.
+- **Heatmaps** use the perceptually ordered *inferno* colour map instead of *jet*.
+
+<p align="center">
+  <img src="docs/screenshots/processing.jpg" alt="3D scan view while an inspection runs" width="640">
 </p>
 
 ## Running it
@@ -304,8 +330,8 @@ huge bitmap. Decoded images must be between 128 and 8192 px per side.
 ## Engineering assistant
 
 The assistant answers from the inspection's own results plus TF-IDF retrieval
-over `llm_assistant/knowledge/`. It works offline. Setting `WV_LLM_BASE_URL`,
-`WV_LLM_MODEL` and `WV_LLM_API_KEY` sends the same retrieved context to any
+over `llm_assistant/knowledge/`. It works offline. Setting `WX_LLM_BASE_URL`,
+`WX_LLM_MODEL` and `WX_LLM_API_KEY` sends the same retrieved context to any
 OpenAI-compatible server, which then writes the answer; inspection data leaves
 the machine in that case.
 
@@ -322,7 +348,8 @@ computer_vision/
   pipeline.py      end-to-end inference engine
 inspection/        measurements, severity, reports
 backend/           FastAPI routes, services, SQLAlchemy models, workers
-frontend/          React + Vite dashboard (dist/ is the committed build)
+frontend/          React + Vite dashboard, Three.js wafer, pipeline replay (dist/ is the committed build)
+docs/              screenshots, pipeline GIF and the script that renders it
 llm_assistant/     retrieval-grounded Q&A
 experiments/       severity config, benchmark script, results
 datasets/          samples, manifest, annotation guidelines
